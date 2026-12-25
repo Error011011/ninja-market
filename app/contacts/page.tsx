@@ -1,0 +1,58 @@
+import { companyDetails, contacts, delivery_and_payment } from "@/data/content";
+import Link from "next/link";
+
+const Contacts = () => {
+  return (
+    <section className="section">
+      <div className="container">
+       
+            <div className="mb-xl flex flex-col items-center  lg:items-start gap-md lg:gap-lg text-center lg:text-start">
+                <h1 className="h1 uppercase">Контакты</h1>
+                <p className="">Ответим на вопросы по снарядам, посчитаем комплект под ваш зал и подскажем, что подойдёт под задачу и бюджет.</p>
+            </div>
+
+            <div className="mb-xl flex flex-col items-center lg:items-start text-center lg:text-start">
+              <h2 className="mb-xl h2 uppercase">Реквизиты компании</h2>
+
+              <div>
+                {
+                  companyDetails.map((detail) => {
+                    return <p>{detail.name}: {detail.value}</p>
+                  })
+                }
+              </div>
+            </div>
+
+            <div className="mb-xl grid grid-cols-1 lg:grid-cols-3 gap-md">
+                {
+                  contacts.map((item) => {
+                    return <Link key={item.label} href={item.href} className="p-xl flex flex-col items-center lg:items-start gap-md bg-border  rounded-md text-center lg:text-start hover:bg-accent duration-300">
+                      <span>{item.label}</span>
+                      <h4 className="h5 uppercase">{item.value}</h4>
+                      <p>{item.description}</p>
+                    </Link>
+                  })
+                }
+            </div>
+
+
+            <div>
+              <h2 className="mb-xl h2 text-center lg:text-start uppercase">Доставка и оплата</h2>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-md">
+                {
+                  delivery_and_payment.map((item) => {
+                    return <div className="p-xl flex flex-col items-center lg:items-start gap-md bg-border  rounded-md text-center lg:text-start">
+                      <h4 className="h4 uppercase">{item.title}</h4>
+                      <p>{item.description}</p>
+                    </div>
+                  })
+                }
+              </div>
+            </div>
+      </div>
+    </section>
+  )
+};
+
+export default Contacts;
