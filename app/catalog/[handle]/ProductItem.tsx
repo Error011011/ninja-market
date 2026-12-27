@@ -11,15 +11,29 @@ import { useCartStore } from "@/store/store";
 import { formatPrice } from "@/utils/priceHelper";
 import BackButton from "@/components/BackButton";
 import { toast } from "sonner";
+import { ProductData } from "@/api/ProductService";
 
-const ProductItem = ({ handle }: { handle: string }) => {
-  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
+const ProductItem = ({ handle, initialProduct }: { handle: string, initialProduct?: ProductData }) => {
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
+    if (!initialProduct?.options?.length) return {};
+    const initial: Record<string, string> = {};
+    const firstVariantOptions = initialProduct.variants[0]?.options || {};
+
+    initialProduct.options.forEach((opt) => {
+      initial[opt.title] =
+        firstVariantOptions[opt.title] ?? opt.values[0]?.value ?? "";
+    });
+    return initial;
+  });
+  
+  // const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState<number>(1);
   const addItem = useCartStore((state) => state.addItem);
 
   const { data: product, isLoading, isError, error } = useQuery({
     queryKey: ["product", handle],
     queryFn: () => getOneProduct(handle),
+    initialData: initialProduct,
     enabled: !!handle,
   });
 
@@ -80,9 +94,7 @@ const ProductItem = ({ handle }: { handle: string }) => {
         <div className="container">
           <div className="flex flex-col justify-center items-center gap-md text-center">
             <p className="uppercase">Продукт не найден</p>
-            <Button type="button" variant="primary">
-              <Link href="/holds">Вернуться в каталог</Link>
-            </Button>
+            <Button href="/catalog" variant="primary">Вернуться в каталог</Button>
           </div>
         </div>
       </section>
@@ -130,7 +142,7 @@ const ProductItem = ({ handle }: { handle: string }) => {
 
           <div className="flex flex-col items-center lg:items-start gap-md w-full">
             <div className="flex flex-col items-center xl:items-start gap-md text-center xl:text-start w-full">
-              <h2 className="h2 uppercase">{product.title}</h2>
+              <h1 className="h2 uppercase">{product.title}</h1>
               <p className="whitespace-pre-wrap leading-relaxed">{product.description}</p>
 
               {visibleOptions.length > 0 && (

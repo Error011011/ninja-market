@@ -107,7 +107,7 @@ const OrderForm = () => {
           placeholder="Имя"
         />
         {errors.name && (
-          <span className="text-xs text-accent">{errors.name.message}</span>
+          <span className="text-xs text-red-400">{errors.name.message}</span>
         )}
       </div>
 
@@ -137,7 +137,7 @@ const OrderForm = () => {
           )}
         />
         {errors.phone && (
-          <span className="text-xs text-accent">{errors.phone.message}</span>
+          <span className="text-xs text-red-400">{errors.phone.message}</span>
         )}
       </div>
 
@@ -157,7 +157,7 @@ const OrderForm = () => {
           placeholder="you@example.com"
         />
         {errors.email && (
-          <span className="text-xs text-accent">{errors.email.message}</span>
+          <span className="text-xs text-red-400">{errors.email.message}</span>
         )}
       </div>
       <ShippingSelector

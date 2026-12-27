@@ -98,9 +98,7 @@ const Cart = () => {
                 Добавьте зацепы из каталога, чтобы оформить заявку.
                 </p>
             </div>
-            <Button type="button" variant="primary">
-              <Link href="/holds">Перейти в каталог</Link>
-            </Button>
+            <Button href="/catalog" variant="primary">Перейти в каталог</Button>
           </div>
         </div>
       </section>
@@ -141,7 +139,7 @@ const Cart = () => {
                                 <tr key={item.variantId} className="group">
                                   {/* Колонка 1: Изображение */}
                                   <td className="py-md pr-3 align-middle">
-                                    <Link href={`/holds/${item.handle}`} className="block w-14 h-14">
+                                    <Link href={`/catalog/${item.handle}`} className="block w-14 h-14">
                                       {item.imageUrl ? (
                                         <img
                                           src={item.imageUrl}
@@ -161,7 +159,7 @@ const Cart = () => {
                                     <div className="flex flex-col items-start gap-2 min-w-0">
                                       <div className="flex flex-col gap-1">
                                         <Link
-                                          href={`/holds/${item.handle}`}
+                                          href={`/catalog/${item.handle}`}
                                           className="text-sm uppercase font-medium transition-colors line-clamp-2"
                                         >
                                           {item.title}

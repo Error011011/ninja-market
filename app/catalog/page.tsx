@@ -1,85 +1,82 @@
-'use client'
-
-import { getCategories, getProducts, ProductCategory, ProductListItem } from "@/api/ProductService";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { cacheLife } from "next/cache";
+import { getCategories, getProducts } from "@/api/ProductService";
 import Loader from "@/components/Loader";
-import ProductCard from "@/components/ProductCard";
+import CatalogList from "./CatalogList";
 
-const Catalog = () => {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-  const { data: categories = []} = useQuery<ProductCategory[]>({
-    queryKey: ["sales-channel-categories"],
-    queryFn: getCategories
-  })
-  
-  const { data: products = [], isLoading, isError, error} = useQuery<ProductListItem[]>({
-    queryKey: ["products", selectedCategoryId],
-    queryFn: () => getProducts(selectedCategoryId || undefined)
-  })
-
-  console.log(categories)
-
-
-  return <section className="section">
-    <div className="container">
-      <div className="mb-2xl flex justify-between items-center font-mono">
-        <h1 className="h1 uppercase">Каталог</h1>
-        { products && <span className="text-signal text-2xl lg:text-4xl">{products.length}</span>}
-      </div>
-
-      <div>
-        <div className="mb-2xl mx-auto flex justify-center items-center md:max-w-1/2 2xl:max-w-1/3">
-            <label htmlFor="category-select" className="sr-only">
-              Выберите категорию
-            </label>
-            <select
-              id="category-select"
-              value={selectedCategoryId}
-              onChange={(e) => setSelectedCategoryId(e.target.value)}
-              className="w-full rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground"
-            >
-              <option value="">Все категории</option>
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-        </div>
-        <div>
-          {isLoading ? (
-              <Loader/>
-            ) : isError ? (
-              <div className="py-xl text-center">
-                <h3 className="h3 uppercase text-red-500">
-                  Ошибка при загрузке товаров
-                </h3>
-              </div>
-            ) : !products || products.length === 0 ? (
-              <div className="py-xl text-center">
-                <h3 className="h3 uppercase">Товары не найдены</h3>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-sm">
-                {products.map((product) => (
-                  <ProductCard
-                    id={product.id}
-                    key={product.handle}
-                    handle={product.handle}
-                    title={product.title}
-                    imageUrl={product.imageUrl}
-                    price={product.price}
-                    hasMultiplePrices= {product.hasMultiplePrices}
-                  />
-                ))}
-              </div>
-            )}
-        </div>
-      </div>
-    </div>
-  </section>;
+export const metadata: Metadata = {
+  title: "Каталог снарядов для ниндзя-спорта, OCR гонок и ниндзя-залов",
+  description:
+    "Купить подвесные снаряды, зацепы, кольца, нунчаки и оборудование для ниндзя-спорта, подготовки к OCR гонкам (Гонка Героев, Суперниндзя) и оснащения тренировочных залов.",
+  alternates: {
+    canonical: "/catalog",
+  },
+  openGraph: {
+    title: "Каталог снарядов для ниндзя-спорта и OCR | NINJA MARKET",
+    description:
+      "Снаряды для ниндзя-атлетов, OCR-тренировок и оборудование для полос препятствий с доставкой по России.",
+    url: `${SITE_URL}/catalog`,
+    type: "website",
+  },
 };
 
-export default Catalog;
+const getCachedCatalogData = async () => {
+  "use cache";
+  cacheLife("hours");
+
+  const [products, categories] = await Promise.all([
+    getProducts(),
+    getCategories(),
+  ]);
+
+  return { products, categories };
+};
+
+const CatalogLoader = async () => {
+  const { products, categories } = await getCachedCatalogData();
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Главная",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Каталог",
+        item: `${SITE_URL}/catalog`,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <CatalogList
+        initialProducts={products}
+        initialCategories={categories}
+      />
+    </>
+  );
+};
+
+const CatalogPage = () => {
+  return (
+    <Suspense fallback={<Loader />}>
+      <CatalogLoader />
+    </Suspense>
+  );
+};
+
+export default CatalogPage;

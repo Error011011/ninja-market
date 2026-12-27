@@ -12,7 +12,7 @@ const CTA = () => {
               <p>Пришлите размеры, чертёж или фото помещения — соберём смету и предложим схему расстановки.</p>
             </div>
             <div className="flex justify-start  lg:justify-end items-end col-span-4">
-              <Button type="button" variant="primary"><Link className="flex items-center gap-xl" href={'contacts'}>Написать нам <FaArrowRight /></Link>  </Button>
+              <Button href="contacts" variant="primary" className="flex items-center gap-xl">Написать нам<FaArrowRight /></Button>
             </div>
             
           </div>

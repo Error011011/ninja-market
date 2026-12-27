@@ -14,8 +14,8 @@ const Hero = () => {
                 <p>Проектируем и производим оборудование для ниндзя-спорта, гонок с препятствиями и тренировочных залов — от одной тарелки до полной трассы</p>
             </div>
             <div className="flex flex-col lg:flex-row items-center lg:items-end lg:justify-end gap-md">
-              <Button type="button"  variant="primary"><Link className="flex items-center gap-xl" href={'/catalog'}>Смотреть каталог  <FaArrowRight /></Link></Button>
-              <Button type="button"  variant="secondary"><a className="flex items-center gap-xl" href={'#howorder'}>Как заказать <FaArrowDown /></a></Button>
+              <Button href="catalog" variant="primary" className="flex items-center gap-xl">Смотреть каталог <FaArrowRight /></Button>
+             <a className="flex items-center gap-xl px-lg py-md hover:bg-border text-foreground bg-accent cursor-pointer rounded-full duration-500 focus:outline-none" href={'#howorder'}>Как заказать<FaArrowDown /></a>
             </div>
           </div>
         </div>

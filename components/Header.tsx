@@ -10,7 +10,6 @@ import { IoCartOutline } from "react-icons/io5";
 import { useHasHydrated } from '@/hooks/useHasHydrated';
 import { useCartStore } from '@/store/store';
 
-
 const Header = () => {
   const hasHydrated = useHasHydrated();
   const totalItems = useCartStore((state) =>
@@ -28,7 +27,7 @@ const Header = () => {
       <div className="container">
         <div className='flex justify-between items-center'>
 
-                <div className='cursor-pointer uppercase font-bold'><Link href={'/'}>Ninja Market</Link></div>
+                <Link href={'/'} className='cursor-pointer uppercase font-bold'>Ninja Market</Link>
                 <nav className='hidden lg:block text-muted-foreground'>
                     <ul className='flex items-center gap-lg uppercase font-mono'>
                         {navLinks.map((link) => (

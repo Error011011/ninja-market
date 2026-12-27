@@ -19,6 +19,9 @@ const Footer = () => {
                   <Link href={link.href}>{link.name}</Link>
                 </li>
               ))}
+              <li className='hover:text-foreground duration-300' key='privacy-policy'>
+                  <Link href='privacy-policy'>Политика конфиденциальности</Link>
+                </li>
             </ul>
           </div>
           <div className="flex flex-col items-center gap-md text-center">

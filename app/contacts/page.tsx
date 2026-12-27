@@ -1,5 +1,15 @@
 import { companyDetails, contacts, delivery_and_payment } from "@/data/content";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Контакты — заказать снаряды и оборудование для ниндзя-залов",
+  description:
+    "Свяжитесь с NINJA MARKET для заказа снарядов для ниндзя-спорта и OCR, расчёта стоимости оборудования ниндзя-зала или консультации по доставке по России.",
+  alternates: {
+    canonical: "/contacts",
+  },
+};
 
 const Contacts = () => {
   return (
