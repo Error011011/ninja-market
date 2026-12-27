@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container">
         <div className="mb-xl flex flex-col md:flex-row justify-between items-center md:items-start gap-10 lg:gap-0 text-muted-foreground">
           <div className="flex flex-col items-center lg:items-start gap-md text-center lg:text-start">
-            <div className='cursor-pointer uppercase font-bold'><Link href={'/'}>All4ninja</Link></div>
+            <div className='cursor-pointer uppercase font-bold'><Link href={'/'}>NINJA MARKET</Link></div>
             <p className=''>Проектируем и производим оборудование для ниндзя-спорта, гонок с препятствиями и тренировочных залов. Расчёт под ваш зал, сварка, покраска, доставка по России.</p>
           </div>
           <div className="flex flex-col items-center gap-md text-center">
@@ -33,7 +33,7 @@ const Footer = () => {
           </div>
         </div>
         <div className='py-lg flex justify-between items-center font-mono text-muted-foreground uppercase border-t border-muted-foreground'>
-            <p>© 2026 All4NINJA</p>
+            <p>© 2026 NINJA MARKET</p>
             {/* <p>Проектирование · монтаж · обслуживание</p> */}
 
         </div>

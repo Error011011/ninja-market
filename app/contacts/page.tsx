@@ -17,7 +17,7 @@ const Contacts = () => {
               <div>
                 {
                   companyDetails.map((detail) => {
-                    return <p>{detail.name}: {detail.value}</p>
+                    return <p key={detail.name}>{detail.name}: {detail.value}</p>
                   })
                 }
               </div>
@@ -26,7 +26,7 @@ const Contacts = () => {
             <div className="mb-xl grid grid-cols-1 lg:grid-cols-3 gap-md">
                 {
                   contacts.map((item) => {
-                    return <Link key={item.label} href={item.href} className="p-xl flex flex-col items-center lg:items-start gap-md bg-border  rounded-md text-center lg:text-start hover:bg-accent duration-300">
+                    return <Link key={item.label} href={item.href} className="p-xl flex flex-col items-center lg:items-start gap-md  rounded-md text-center lg:text-start bg-accent hover:bg-muted-accent duration-300">
                       <span>{item.label}</span>
                       <h4 className="h5 uppercase">{item.value}</h4>
                       <p>{item.description}</p>
@@ -42,7 +42,7 @@ const Contacts = () => {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-md">
                 {
                   delivery_and_payment.map((item) => {
-                    return <div className="p-xl flex flex-col items-center lg:items-start gap-md bg-border  rounded-md text-center lg:text-start">
+                    return <div key={item.title} className="p-xl flex flex-col items-center lg:items-start gap-md bg-accent rounded-md text-center lg:text-start">
                       <h4 className="h4 uppercase">{item.title}</h4>
                       <p>{item.description}</p>
                     </div>

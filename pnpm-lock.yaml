@@ -172,6 +172,9 @@ importers:
       axios:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3)
+      embla-carousel:
+        specifier: ^8.6.0
+        version: 8.6.0
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.3.1)

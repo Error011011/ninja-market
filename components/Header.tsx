@@ -28,7 +28,7 @@ const Header = () => {
       <div className="container">
         <div className='flex justify-between items-center'>
 
-                <div className='cursor-pointer uppercase font-bold'><Link href={'/'}>All4ninja</Link></div>
+                <div className='cursor-pointer uppercase font-bold'><Link href={'/'}>Ninja Market</Link></div>
                 <nav className='hidden lg:block text-muted-foreground'>
                     <ul className='flex items-center gap-lg uppercase font-mono'>
                         {navLinks.map((link) => (
@@ -40,7 +40,7 @@ const Header = () => {
                 </nav>
                 
                
-                    <Link className='py-xs px-sm hidden lg:flex items-center gap-sm bg-secondary hover:bg-accent font-mono uppercase rounded-full text-[14px] duration-300' href={'/cart'}>
+                    <Link className='py-xs px-sm hidden lg:flex items-center gap-sm border border-border hover:bg-accent font-mono uppercase rounded-full text-[14px] duration-300' href={'/cart'}>
                         <span>Корзина</span>
                         {hasHydrated && totalItems > 0 && (
                             <span className="text-signal">{totalItems}</span>

@@ -6,8 +6,7 @@ export interface CartItem {
   variantId: string;
   handle: string;
   title: string;
-  color?: string;
-  size?: string | null;
+  options?: Record<string, string>; 
   price: number;
   quantity: number;
   imageUrl: string | null;

@@ -2,8 +2,8 @@
 type Variant = "primary" | "secondary";
 
 const variantClasses = {
-  primary: "bg-foreground text-background cursor-pointer rounded-full hover:opacity-80 duration-500 focus:outline-none",
-  secondary: "bg-border text-foreground hover:bg-accent cursor-pointer rounded-full duration-500 focus:outline-none",
+  primary: "px-lg py-md bg-foreground text-background cursor-pointer rounded-full hover:opacity-80 duration-500 focus:outline-none",
+  secondary: "px-lg py-md bg-border text-foreground hover:bg-accent cursor-pointer rounded-full duration-500 focus:outline-none",
 };
 
 
@@ -19,7 +19,7 @@ type ButtonProps = {
 
 export const Button = ({type, variant, disabled, loading, className, onClick, children}: ButtonProps) => {
   return (
-    <button onClick={onClick} className={`px-lg py-md ${variantClasses[variant]} ${className ?? ""} font-mono uppercase text-[14px]`} type={type} disabled={loading || disabled}>
+    <button onClick={onClick} className={`${variantClasses[variant]} ${className ?? ""} font-mono uppercase text-[14px] text-nowrap`} type={type} disabled={loading || disabled}>
       {children}
     </button>
   )

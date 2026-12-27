@@ -12,6 +12,9 @@
   --space-md: clamp(1rem, 1.5vw, 1.5rem);
   --space-lg: clamp(1.5rem, 2.5vw, 2.5rem);
   --space-xl: clamp(2rem, 4vw, 4rem);
+  --space-2xl: clamp(3rem, 6vw, 6rem);  
+  --space-3xl: clamp(4rem, 8vw, 8rem);        
+  --space-4xl: clamp(5rem, 10vw, 10rem); 
   
   --font-manope: 'Inter Tight', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -25,22 +28,18 @@
   --lh-h5: 1.4;
 
   --background: #fff;
+  --muted-background: #eceff3;
   --foreground: #0F1729;
-  --secondary: #EAE6DC;
   --muted-foreground: #57687f;
   --card: #F8FAFC;
-  --card-foreground: #0F1729;
-  --primary: #0f1729;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0F1729;
-  --muted: #F1F5F9;
-  --muted-foreground: #57687F;
   --accent: #DCEBFE;
-  --accent-foreground: #0f1729;
-  --border: #EDF2F7;
+  --muted-accent: #b8cfec;
+  --border: #cfd6dd;
   --input: #E6EDF4;
   --signal: #3c83f6;
+  --ink: #0E1A2B;
+  --fog: #F4F6FA;
+  --mist: #E8F0FE;
 
 
 }
@@ -52,25 +51,24 @@
   --spacing-md: var(--space-md);
   --spacing-lg: var(--space-lg);
   --spacing-xl: var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+  --spacing-4xl: var(--space-4xl);
 
   --font-sans: var(--font-manope);
   --font-mono: var(--font-mono);
 
   --color-background: var(--background);
+  --color-muted-background: var(--muted-background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-accent: var(--muted-accent);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --color-fog: var(--fog);
+  --color-mist: var(--mist);
 
 }
 
@@ -109,14 +107,12 @@ header {
   width: 100%;
   z-index: 30;
   height: var(--header-height);
-  background: var(--ink);
-  color: var(--ink-foreground);
 
 }
 
 footer {
-  background: var(--ink);
-  color: var(--ink-foreground);
+  background-color: var(--fog);
+  color: var(--foreground);
   padding-top: var(--section-padding-y);
   padding-bottom: var(--section-padding-y);
 }
@@ -129,6 +125,7 @@ main {
   padding-top: var(--section-padding-y);
   padding-bottom: var(--section-padding-y);
 }
+
 
 
 .h1 {
@@ -202,4 +199,55 @@ p {
   50% {background-size: 20% 100%,20% 10% ,20% 100%}
   66% {background-size: 20% 100%,20% 100%,20% 10% }
   100%{background-size: 20% 100%,20% 100%,20% 100%}
+}
+
+
+
+.label {
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.input {
+  padding: var(--space-xs);
+  /* background-color: var(--input); */
+  border-bottom: 1px solid var(--color-foreground);
+  transition: 0.4s ease-in;
+
+}
+
+.input:focus {
+  outline: none;
+}
+
+
+/* embla  */
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  /* touch-action: pan-y pinch-zoom; */
+}
+
+.embla__slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: square;
+  
+}
+
+.embla__button {
+  padding: var(--space-xs);
+  border: 1px solid var(--border);
+  border-radius: 100%;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  transition: 0.2s ease-in;
+}
+
+.embla__button:hover {
+  color: var(--color-foreground);
 }

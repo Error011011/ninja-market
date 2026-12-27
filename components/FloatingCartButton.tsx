@@ -22,11 +22,11 @@ export const FloatingCartButton = () => {
     <Link
       href="/cart"
       aria-label={`Перейти в корзину, товаров: ${totalItems}`}
-      className="fixed bottom-5 right-5 z-50 lg:hidden flex items-center justify-center w-14 h-14 rounded-full bg-accent text-background shadow-lg hover:bg-accent-hover transition-colors"
+      className="fixed bottom-5 right-5 z-50 lg:hidden flex items-center justify-center w-14 h-14 rounded-full bg-foreground text-background shadow-lg hover:bg-accent-hover transition-colors"
     >
       <IoCartOutline className="w-7 h-7" />
 
-      <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-foreground text-background font-mono text-xs font-medium leading-none">
+      <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-signal text-background font-mono text-xs font-medium leading-none">
         {totalItems}
       </span>
     </Link>
