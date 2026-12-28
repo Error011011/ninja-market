@@ -70,7 +70,7 @@ const CatalogList = ({
           <h1 className="h1 uppercase">Каталог</h1>
           {filteredProducts && (
             <span className="text-signal text-2xl lg:text-4xl">
-              {filteredProducts.length}
+              НАЙДЕНО: {filteredProducts.length}
             </span>
           )}
         </div>

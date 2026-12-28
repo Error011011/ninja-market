@@ -128,9 +128,9 @@ const Cart = () => {
           <div className="container">
             <div className="mb-3xl lg:mb-xl flex justify-between items-center">
               <h1 className="h1 uppercase">Корзина</h1>
-              <span className="text-signal text-2xl lg:text-4xl font-mono">
+              {/* <span className="text-signal text-2xl lg:text-4xl font-mono">
                 {items.length}
-              </span>
+              </span> */}
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-2 items-center xl:items-start gap-xl">
