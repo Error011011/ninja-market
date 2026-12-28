@@ -86,8 +86,8 @@ const CatalogList = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Поиск по названию или SKU..."
-                className="w-full rounded-full border border-border bg-background px-4 py-2.5 pr-9 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
+                placeholder="Поиск по названию или артикулу..."
+                className="w-full rounded-full border border-border bg-background px-4 py-2.5 pr-9 text-base lg:text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
               />
               {searchQuery && (
                 <button
@@ -108,7 +108,7 @@ const CatalogList = ({
                 id="category-select"
                 value={selectedCategoryId}
                 onChange={(e) => setSelectedCategoryId(e.target.value)}
-                className="w-full rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground"
+                className="w-full rounded-full border border-border bg-background px-4 py-2.5 text-base lg:text-sm text-foreground outline-none transition focus:border-foreground"
               >
                 <option value="">Все категории</option>
                 {categories.map((category) => (
