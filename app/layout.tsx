@@ -36,35 +36,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — снаряды для ниндзя-спорта, OCR гонок и оборудование залов`,
+    default: `${SITE_NAME} — оборудование для ниндзя-спорта, OCR гонок и тренировочных залов`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Производство и продажа снарядов для ниндзя-спорта и OCR (Гонка Героев, Ninja): зацепы, подвесы, кольца, нунчаки. Проектирование и оснащение ниндзя-залов и полос препятствий под ключ.",
-    keywords: [
-    "ниндзя спорт",
+    "Производство и продажа снарядов для ниндзя-спорта и OCR (Гонка Героев, Ninja): зацепы, подвесы, кольца, нунчаки. Проектирование и оснащение ниндзя-залов.",
+  keywords: [
+    "ninja market",
+    "ниндзя маркет",
     "снаряды для ниндзя спорта",
-    "оборудование для ниндзя спорта",
-    "OCR",
-    "Ninja sport",
-    "Ninja warrior",
-    "Супер-ниндзя",
-    "Супер ниндзя",
-    "Русский ниндзя",
-    "Obstacle racing",
-    "зацепы для ниндзя",
-    "подвесные зацепы",
-    "OCR гонки снаряды",
-    "тренировки OCR",
-    "Гонка Героев подготовка",
     "оборудование для ниндзя зала",
-    "строительство ниндзя парков",
+    "OCR гонки снаряды",
+    "зацепы для ниндзя",
     "полоса препятствий купить",
-    "рукоход с подвесными снарядами",
-    "тренажеры для силы хвата",
   ],
-
-
   alternates: {
     canonical: "./",
   },
@@ -78,12 +63,20 @@ export const metadata: Metadata = {
       "Оборудование для тренировок ниндзя и OCR, а также комплексное оснащение тренировочных залов и полос препятствий.",
     images: [
       {
-        url: "/ninja-market.jpg", // Положите картинку 1200x630px в папку public/
+        url: `${SITE_URL}/ninja-market.jpg`,
         width: 1200,
         height: 630,
         alt: `${SITE_NAME} — оборудование для ниндзя-спорта`,
+        type: "image/jpeg",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — оборудование для ниндзя-спорта и гонок с препятствиями`,
+    description:
+      "Оборудование для тренировок ниндзя и OCR, а также комплексное оснащение тренировочных залов и полос препятствий.",
+    images: [`${SITE_URL}/ninja-market.jpg`],
   },
   robots: {
     index: true,
@@ -95,11 +88,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  // Сюда позже добавим коды подтверждения прав из Яндекс Вебмастера и Google Search Console:
-  // verification: {
-  //   yandex: "код_из_яндекс_вебмастера",
-  //   google: "код_из_google_search_console",
-  // },
+  verification: {
+    yandex: "8fe9927b4fc6aa0c",
+    google: "1JusFEEhlKYvAMCkGNdcyaNi_U2afjoBbDyVu4f40dU",
+  },
 };
 
 
