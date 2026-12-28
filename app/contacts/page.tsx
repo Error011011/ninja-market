@@ -43,12 +43,11 @@ const Contacts = () => {
                   delivery_and_payment.map((item) => {
                     return <div key={item.title} className="p-xl flex flex-col items-center lg:items-start gap-md bg-accent rounded-md text-center lg:text-start">
                       <h4 className="h4 uppercase">{item.title}</h4>
-                      <p>{item.description}</p>
+                      <p className="whitespace-pre-line">{item.description}</p>
                     </div>
                   })
                 }
               </div>
-              <p>Адрес самовывоза: г Санкт-Петербург, ул Салова, д 37А</p>
             </div>
 
             <div className="flex flex-col items-center lg:items-start text-center lg:text-start">

@@ -126,15 +126,13 @@ const Cart = () => {
           className="section"
         >
           <div className="container">
-            <div className="mb-3xl lg:mb-xl flex justify-between items-center">
-              <h1 className="h1 uppercase">Корзина</h1>
-              {/* <span className="text-signal text-2xl lg:text-4xl font-mono">
-                {items.length}
-              </span> */}
-            </div>
+            
 
             <div className="grid grid-cols-1 xl:grid-cols-2 items-center xl:items-start gap-xl">
               <div>
+                <div className="mb-3xl lg:mb-xl flex justify-between items-center">
+                  <h1 className="h2 uppercase">Корзина</h1>
+                </div>
                 <div className="max-h-[420px] sm:max-h-[480px] md:max-h-[540px] lg:max-h-[600px] xl:max-h-[65vh] overflow-y-auto pr-md">
                   <table className="w-full text-left">
                     <thead>

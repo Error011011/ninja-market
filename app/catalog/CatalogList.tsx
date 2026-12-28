@@ -7,12 +7,13 @@ import {
   type ProductListItem,
 } from "@/api/ProductService";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Loader from "@/components/Loader";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
 
 interface CatalogListProps {
   initialProducts: ProductListItem[];
@@ -23,6 +24,7 @@ const CatalogList = ({
   initialProducts,
   initialCategories,
 }: CatalogListProps) => {
+  const pathname = usePathname();
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [quickOrderHandle, setQuickOrderHandle] = useState<string | null>(null);
@@ -60,8 +62,21 @@ const CatalogList = ({
   }, [products, searchQuery]);
 
   useEffect(() => {
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}, []);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  setSelectedCategoryId("");
+  setSearchQuery("");
+
+  const handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      setSelectedCategoryId("");
+      setSearchQuery("");
+    }
+  };
+
+      window.addEventListener("pageshow", handlePageShow);
+      return () => window.removeEventListener("pageshow", handlePageShow);
+    }, [pathname]);
+
 
   return (
     <section className="section">

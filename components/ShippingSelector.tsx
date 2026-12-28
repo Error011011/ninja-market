@@ -51,6 +51,7 @@ export const ShippingSelector = ({
     <>
       <div className="flex flex-col gap-md w-full">
         <span className="label">Способ доставки *</span>
+        <p className="text-[14px]">* Cамовывоз по адресу: г Санкт-Петербург, ул Салова, д 37А</p>
 
         {loading ? (
           <div className="px-4 py-3 border border-border text-xs font-mono text-muted-foreground">
@@ -100,7 +101,7 @@ export const ShippingSelector = ({
       {selectedOption && !isPickup && (
         <div className="flex flex-col gap-xs w-full">
           <label className="label" htmlFor="address">
-            Город и адрес доставки *
+            Город и адрес доставки (ПВЗ) *
           </label>
           <input
             className="input"
