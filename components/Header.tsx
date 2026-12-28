@@ -13,7 +13,7 @@ import { useCartStore } from '@/store/store';
 const Header = () => {
   const hasHydrated = useHasHydrated();
   const totalItems = useCartStore((state) =>
-    state.items.reduce((sum, item) => sum + item.quantity, 0)
+    state.items.length
   );
 
   const [menuOpen, setMenuOpen] = useState<boolean>(false)

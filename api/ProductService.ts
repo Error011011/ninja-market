@@ -61,6 +61,7 @@ export interface ProductListItem {
   imageUrl: string | null;
   price: number;
   hasMultiplePrices: boolean
+  skus?: string[];
 }
 
 interface MedusaRawOptionValue {
@@ -88,6 +89,7 @@ interface MedusaRawVariant {
     calculated_amount?: number;
   };
   options?: MedusaRawOptionValue[];
+  sku?: string | null;
 }
 
 interface MedusaRawProduct {
@@ -125,7 +127,7 @@ export const getProducts = async (
       params: {
         ...(categoryId && { "category_id[]": categoryId }),
         region_id: process.env.NEXT_PUBLIC_DEFAULT_REGION_ID,
-        fields: "id,handle,title,*images,*variants.calculated_price",
+        fields: "id,handle,title,*images,*variants.calculated_price,variants.sku",
       },
     }
   );
@@ -136,6 +138,10 @@ export const getProducts = async (
       .map((variant) => variant.calculated_price?.calculated_amount)
       .filter((amount): amount is number => typeof amount === "number");
 
+    const skus = (product.variants || [])
+      .map((variant) => variant.sku)
+      .filter((sku): sku is string => typeof sku === "string" && sku.trim().length > 0);
+
     return {
       id: product.id,
       handle: product.handle,
@@ -143,6 +149,7 @@ export const getProducts = async (
       imageUrl: product.images?.[0]?.url ?? null,
       price: prices.length > 0 ? Math.min(...prices) : 0,
       hasMultiplePrices: new Set(prices).size > 1,
+      skus, 
     };
   });
 };

@@ -9,10 +9,11 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 type LatestProductsCarouselProps = {
   products: ProductListItem[];
+  onQuickOrder?: (handle: string) => void;
 };
 
 export const LatestProductsCarousel = ({
-  products,
+  products, onQuickOrder
 }: LatestProductsCarouselProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -53,7 +54,7 @@ export const LatestProductsCarousel = ({
               key={id}
               className="min-w-0 shrink-0 grow-0 basis-full md:basis-[calc(50%-var(--spacing-md)/2)] lg:basis-[calc(33.3333%-var(--spacing-md)*2/3)]"
             >
-              <ProductCard id={id} title={title} handle={handle} imageUrl={imageUrl} price={price} hasMultiplePrices={hasMultiplePrices}/>
+              <ProductCard id={id} title={title} handle={handle} imageUrl={imageUrl} price={price} hasMultiplePrices={hasMultiplePrices} onQuickOrder={onQuickOrder}/>
             </div>
           ))}
           

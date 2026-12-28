@@ -3,11 +3,14 @@
 import { useRef } from "react";
 import { useForm, Controller, type SubmitHandler } from "react-hook-form";
 import { toast } from "sonner";
-import { IMaskInput } from "react-imask";
 import { Button } from "./ui/Button";
 import { createOrder } from "@/api/OrderService";
 import { useCartStore } from "@/store/store";
 import { ShippingSelector } from "./ShippingSelector";
+
+import { PhoneInput, defaultCountries, parseCountry } from "react-international-phone";
+import { PhoneNumberUtil } from "google-libphonenumber";
+import "react-international-phone/style.css";
 
 
 type OrderFormValues = {
@@ -20,6 +23,27 @@ type OrderFormValues = {
   files?: File[];
 };
 
+const regionNames = new Intl.DisplayNames(["ru"], { type: "region" });
+
+const russianCountries = defaultCountries.map((country) => {
+  const parsed = parseCountry(country);
+  const translatedName =
+    regionNames.of(parsed.iso2.toUpperCase()) ?? parsed.name;
+
+  const updated = [...country] as typeof country;
+  updated[0] = translatedName;
+  return updated;
+});
+
+const phoneUtil = PhoneNumberUtil.getInstance();
+
+const isPhoneValid = (phone: string) => {
+  try {
+    return phoneUtil.isValidNumber(phoneUtil.parseAndKeepRawInput(phone));
+  } catch {
+    return false;
+  }
+};
 
 
 const OrderForm = () => {
@@ -111,29 +135,44 @@ const OrderForm = () => {
         )}
       </div>
 
-      <div className="flex flex-col gap-xs w-full">
+      <div className="flex flex-col gap-sm w-full">
         <label className="label" htmlFor="phone">Телефон *</label>
         <Controller
           name="phone"
           control={control}
           rules={{
             required: "Укажите номер телефона",
-            validate: (value) => {
-              const digitsCount = (value || "").replace(/\D/g, "").length;
-              return digitsCount === 11 || "Введите номер телефона полностью";
-            },
+            validate: (value) =>
+              isPhoneValid(value) || "Введите корректный номер телефона",
           }}
           render={({ field }) => (
-            <IMaskInput
-              id="phone"
-              mask="+7 (000) 000-00-00"
-              placeholder="+7 (___) ___-__-__"
-              unmask={false}
-              value={field.value}
-              onAccept={(value) => field.onChange(value)}
-              inputRef={field.ref}
-              className="input"
-            />
+           <PhoneInput
+            defaultCountry="ru"
+            countries={russianCountries}
+            preferredCountries={["ru", "by", "kz", "uz", "am", "ge"]}
+            value={field.value}
+            onChange={(phone) => field.onChange(phone)}
+            inputProps={{
+              id: "phone",
+              name: field.name,
+              onBlur: field.onBlur,
+            }}
+            className="!w-full !flex !items-center !gap-4 border-b border-foreground transition-colors"
+            inputClassName="input !w-full !h-auto !text-base md:!text-lg !border-0 !rounded-none !bg-transparent !px-0 !text-foreground focus:!outline-none"
+            countrySelectorStyleProps={{
+              className: "!flex !items-center",
+              buttonClassName:
+                "!h-auto !py-2 !pl-0 !pr-2 !border-0 !rounded-none !bg-transparent hover:!bg-transparent [&_img]:!w-8 [&_img]:!min-w-8 [&_img]:!h-6 [&_img]:!object-cover [&_.react-international-phone-country-selector-button__dropdown-arrow]:!ml-2 [&_.react-international-phone-country-selector-button__dropdown-arrow]:!border-x-[6px] [&_.react-international-phone-country-selector-button__dropdown-arrow]:!border-t-[6px]",
+              dropdownStyleProps: {
+                className:
+                  "!bg-background !text-foreground !border !border-border !shadow-xl !rounded-xl",
+              },
+            }}
+          />
+
+
+
+
           )}
         />
         {errors.phone && (
