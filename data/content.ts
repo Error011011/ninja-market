@@ -105,7 +105,7 @@ export const contacts: contact[] = [
   },
 ];
 
-export const delivery_and_payment: deliveryPaymentItem[c] = [
+export const delivery_and_payment: deliveryPaymentItem[] = [
   {
     title: 'ДОСТАВКА ПО РОССИИ',
     description:
