@@ -99,9 +99,9 @@ export const contacts: contact[] = [
   },
   {
     label: 'ТЕЛЕФОН',
-    value: '+7 900 000-00-00',
-    href: 'tel:+79000000000',
-    description: 'Пн–Пт, 10:00–19:00 (МСК).',
+    value: '+7 904 601-95-20',
+    href: 'tel:+79046019520',
+    description: 'Пн–Пт, 09:00–18:00 (МСК).',
   },
 ];
 

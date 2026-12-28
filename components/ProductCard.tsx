@@ -31,7 +31,7 @@ const ProductCard = ({id, title, handle, imageUrl, price, hasMultiplePrices, onQ
           <span>{hasMultiplePrices && 'от'} {formatPrice(price)}</span>
         </div>
     </Link>  
-        <button onClick={() => onQuickOrder?.(handle)} className="py-sm px-sm flex justify-between items-center w-full bg-fog hover:bg-accent duration-300 cursor-pointer rounded-xl">Добавить в корзину <HiArrowLongRight /></button>
+        <button onClick={() => onQuickOrder?.(handle)} className="py-md px-md lg:py-sm lg:px-sm flex justify-between items-center w-full bg-fog hover:bg-accent duration-300 cursor-pointer rounded-xl">Добавить в корзину <HiArrowLongRight /></button>
 
 
     </article>

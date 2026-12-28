@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { Toaster } from "sonner";
 import { QueryProvider } from '@/providers/query-provider';
 import { Viewport } from "next";
+import { ScrollToTop } from "@/components/Scroll-to-Top";
 
 const interTight = Inter_Tight({
   variable: "--inter-tight",
@@ -122,6 +123,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               },
             }}
           />
+          <Suspense fallback={null}>
+              <ScrollToTop />
+          </Suspense>
+            <div id="top" />
             <Header/>
             <main>
               {children}

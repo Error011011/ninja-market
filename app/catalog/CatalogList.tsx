@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Loader from "@/components/Loader";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
+import { useEffect } from "react";
 
 interface CatalogListProps {
   initialProducts: ProductListItem[];
@@ -57,6 +58,10 @@ const CatalogList = ({
       return matchesTitle || Boolean(matchesSku);
     });
   }, [products, searchQuery]);
+
+  useEffect(() => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}, []);
 
   return (
     <section className="section">
