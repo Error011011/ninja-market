@@ -238,14 +238,13 @@ const Cart = () => {
                   </span>
                 </div>
                 <div className="flex justify-end">
-                  <Button
+                  <button
                     type="button"
-                    variant="secondary"
                     onClick={clearCart}
-                    className="text-xs"
+                    className="px-md py-sm hover:bg-border text-foreground bg-accent cursor-pointer rounded-full duration-500 focus:outline-none"
                   >
                     Очистить корзину
-                  </Button>
+                  </button>
                 </div>
               </div>
               <div className="flex justify-center items-center">

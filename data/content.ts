@@ -93,8 +93,8 @@ export const contacts: contact[] = [
   },
   {
     label: 'EMAIL',
-    value: 'hello@ninjaworks.ru',
-    href: 'mailto:hello@ninjaworks.ru',
+    value: 'ninja.market.ru@gmail.com',
+    href: 'mailto:ninja.market.ru@gmail.com',
     description: 'Для смет, счетов и документов для школ и клубов.',
   },
   {

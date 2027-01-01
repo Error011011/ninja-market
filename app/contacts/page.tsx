@@ -17,7 +17,7 @@ const Contacts = () => {
       <div className="container">
        
             <div className="mb-xl flex flex-col items-center  lg:items-start gap-md lg:gap-lg text-center lg:text-start">
-                <h1 className="h1 uppercase">Контакты</h1>
+                <h1 className="h2 uppercase">Контакты</h1>
                 <p className="">Ответим на вопросы по снарядам, посчитаем комплект под ваш зал и подскажем, что подойдёт под задачу и бюджет.</p>
             </div>
 

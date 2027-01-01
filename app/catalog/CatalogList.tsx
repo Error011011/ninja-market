@@ -81,8 +81,8 @@ const CatalogList = ({
   return (
     <section className="section">
       <div className="container">
-        <div className="mb-2xl flex justify-between items-center font-mono">
-          <h1 className="h1 uppercase">Каталог</h1>
+        <div className="mb-2xl flex justify-between items-center">
+          <h1 className="h2 uppercase">Каталог</h1>
           {filteredProducts && (
             <span className="text-signal text-2xl lg:text-4xl">
               НАЙДЕНО: {filteredProducts.length}
